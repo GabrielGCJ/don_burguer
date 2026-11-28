@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Hambúrguer artesanal Don-Burguer">
+ <defs>
+  <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#d8915e"/><stop offset="1" stop-color="#783d27"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#f5c17f" stop-opacity=".9"/><stop offset="1" stop-color="#f5c17f" stop-opacity="0"/></radialGradient>
+  <linearGradient id="bun" x2="0" y2="1"><stop stop-color="#f7c978"/><stop offset=".65" stop-color="#df8b3e"/><stop offset="1" stop-color="#a94d26"/></linearGradient>
+  <linearGradient id="meat" x2="0" y2="1"><stop stop-color="#6d3321"/><stop offset=".55" stop-color="#381c17"/><stop offset="1" stop-color="#241411"/></linearGradient>
+  <filter id="shadow" x="-.3" y="-.5" width="1.6" height="2"><feGaussianBlur stdDeviation="25"/></filter>
+ </defs>
+ <path fill="url(#bg)" d="M0 0h1200v900H0z"/><ellipse cx="650" cy="408" rx="520" ry="450" fill="url(#glow)"/>
+ <g opacity=".18" fill="#f8d6ad"><circle cx="125" cy="150" r="3"/><circle cx="1030" cy="130" r="4"/><circle cx="970" cy="295" r="2"/><circle cx="200" cy="390" r="3"/><circle cx="1080" cy="570" r="3"/><circle cx="130" cy="660" r="2"/></g>
+ <ellipse cx="650" cy="760" rx="365" ry="50" fill="#2d1710" opacity=".55" filter="url(#shadow)"/>
+ <g transform="rotate(-5 630 470)">
+  <path d="M292 543q-16 0-13 18l8 33q4 18 29 19l590-1q22-1 26-20l6-34q3-17-17-17Z" fill="url(#bun)" stroke="#a95227" stroke-width="5"/>
+  <path d="M315 532q100 28 205-2t199 5 194-1 102-3l-8 29q-132-12-222 10t-190-1-174 6q-67 4-105-8Z" fill="#609246" stroke="#385b30" stroke-width="6"/>
+  <path d="M323 520q98-32 205 4t218-2 234 0l-17 29q-99 22-210-2t-215 6-211-6Z" fill="#f0b926" stroke="#d4871e" stroke-width="5"/>
+  <path d="M315 479q130-18 236 3t210-4 233 5l-8 39q-104 18-229 3t-211 3-221-3Z" fill="url(#meat)" stroke="#27110c" stroke-width="7"/>
+  <path d="M341 482q34-12 58 2t52-1 57 4 58-1 52 3 51-1 63 3 67-2 69 4 62-3" fill="none" stroke="#ba7040" stroke-width="5" opacity=".8"/>
+  <path d="M332 469q-14 0-17-15t16-17q59-6 106 2 46 8 80-2t80 2q55 8 95-1t82 2q56 8 104 1 27-4 43 11t-3 20l-24 11q-62-1-119 7t-102-1q-52-10-98-1t-95 2q-65-9-148-1Z" fill="#f6d354" stroke="#d99526" stroke-width="5"/>
+  <path d="M325 443q100 4 177-8t148 3 146-3 160 7l-6 29q-72-8-125 4t-105 0q-53-11-109 0t-116-1q-78-11-169 3Z" fill="#bd3d28" stroke="#832b21" stroke-width="5"/>
+  <path d="M339 433q53 16 98 1t94 3 96-2 102 3 113-4 115 1l-13 22q-81-8-151 1t-119 0q-54-10-109-1t-104 0q-55-8-114 0Z" fill="#5d893d" stroke="#3a5d30" stroke-width="5"/>
+  <path d="M318 415q5-144 288-161 285-16 324 122l8 34q-111 14-194 2t-160 4q-77 15-147 3t-119 0Z" fill="url(#bun)" stroke="#a95227" stroke-width="7"/>
+  <g fill="#fff0c6" transform="rotate(-8 650 330)"><ellipse cx="477" cy="304" rx="7" ry="15"/><ellipse cx="544" cy="277" rx="7" ry="15"/><ellipse cx="624" cy="290" rx="7" ry="15"/><ellipse cx="702" cy="274" rx="7" ry="15"/><ellipse cx="778" cy="302" rx="7" ry="15"/><ellipse cx="850" cy="326" rx="7" ry="15"/><ellipse cx="426" cy="346" rx="7" ry="14"/><ellipse cx="590" cy="340" rx="7" ry="14"/><ellipse cx="752" cy="344" rx="7" ry="14"/></g>
+ </g>
+ <path d="M0 796q280-50 590 1t610-13v116H0Z" fill="#321d15" opacity=".25"/>
+</svg>
