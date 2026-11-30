@@ -9,6 +9,7 @@
 @media(max-width:760px){.brand-mark .fine-moustache{width:30px}}
 .drinks-section{padding:98px 10%;background:#30251e;color:var(--cream)}
 .delivery-strip{display:grid;grid-template-columns:88px 1fr auto;align-items:center;gap:25px;padding:42px 10%;background:#eee8dc}
+.footer .delivery-strip{width:100%;flex:0 0 100%;margin-bottom:12px}
 .delivery-mark{width:76px;height:76px;border-radius:50%;background:#e52332;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transform:rotate(-7deg)}
 .delivery-mark span{font-size:9px;font-weight:700;letter-spacing:.18em}.delivery-mark svg{width:45px}
 .delivery-copy .eyebrow{font-size:8px}.delivery-copy h2{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;margin:9px 0 6px}.delivery-copy h2 em{color:#e52332}.delivery-copy p{font-size:10px;line-height:1.7;color:var(--muted);margin:0;max-width:440px}
