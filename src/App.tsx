@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import './App.css'
 
 const dishes = [
@@ -94,6 +95,14 @@ const drinks: { name: string; description: string; price: string; kind: DrinkKin
   { name: 'Hibisco com maracujá', description: 'Infusão floral com maracujá azedinho', price: 'R$ 16', kind: 'hibiscus', tag: 'Especial da casa' },
 ]
 
+type Product = { id: string; name: string; price: number; image?: string; kind?: DrinkKind }
+type CartLine = Product & { quantity: number }
+const products: Product[] = [
+  ...dishes.map((dish) => ({ id: `dish-${dish.number}`, name: dish.name, price: Number(dish.price.replace('R$ ', '')), image: dish.image })),
+  ...drinks.map((drink) => ({ id: `drink-${drink.name}`, name: drink.name, price: Number(drink.price.replace('R$ ', '')), kind: drink.kind })),
+]
+const money = (value: number) => value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+
 function DrinkArt({ kind }: { kind: DrinkKind }) {
   const colors: Record<DrinkKind, string> = {
     water: '#b8dbe0',
@@ -159,6 +168,31 @@ function Logo() {
 }
 
 function App() {
+  const [cart, setCart] = useState<CartLine[]>(() => {
+    try { return JSON.parse(localStorage.getItem('don-burguer-cart') || '[]') as CartLine[] } catch { return [] }
+  })
+  const [cartOpen, setCartOpen] = useState(false)
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0)
+  const cartTotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
+
+  useEffect(() => { localStorage.setItem('don-burguer-cart', JSON.stringify(cart)) }, [cart])
+  useEffect(() => {
+    if (!cartOpen) return
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') setCartOpen(false) }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [cartOpen])
+
+  function addToCart(product: Product) {
+    setCart((current) => {
+      const found = current.find((item) => item.id === product.id)
+      return found ? current.map((item) => item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item) : [...current, { ...product, quantity: 1 }]
+    })
+  }
+  function changeQuantity(id: string, amount: number) {
+    setCart((current) => current.map((item) => item.id === id ? { ...item, quantity: item.quantity + amount } : item).filter((item) => item.quantity > 0))
+  }
+
   return (
     <main id="inicio">
       <header className="site-header">
@@ -169,7 +203,7 @@ function App() {
             <a href="#historia">Nossa história</a>
             <a href="#contato">Contato</a>
           </nav>
-          <a className="header-order" href="#cardapio">Peça agora <span>↗</span></a>
+          <button className="header-order cart-trigger" type="button" onClick={() => setCartOpen(true)} aria-label={`Abrir carrinho, ${cartCount} itens`}>Carrinho <span className="cart-count">{cartCount}</span></button>
         </div>
       </header>
 
@@ -203,6 +237,7 @@ function App() {
             <article className="dish-card" key={dish.number}>
               <div className="dish-image-wrap"><img src={dish.image} alt={dish.name} /><span className="dish-tag">{dish.tag}</span><span className="dish-number">{dish.number}</span></div>
               <div className="dish-info"><div><h3>{dish.name}</h3><p>{dish.description}</p></div><span className="dish-price">{dish.price}</span></div>
+              <button className="add-to-cart" type="button" onClick={() => addToCart(products.find((product) => product.id === `dish-${dish.number}`)!)}>Adicionar ao carrinho <span>+</span></button>
             </article>
           ))}
         </div>
@@ -215,6 +250,7 @@ function App() {
             <article className="dish-card" key={dish.number}>
               <div className="dish-image-wrap"><img src={dish.image} alt={dish.name} /><span className="dish-tag">{dish.tag}</span><span className="dish-number">{dish.number}</span></div>
               <div className="dish-info"><div><h3>{dish.name}</h3><p>{dish.description}</p></div><span className="dish-price">{dish.price}</span></div>
+              <button className="add-to-cart" type="button" onClick={() => addToCart(products.find((product) => product.id === `dish-${dish.number}`)!)}>Adicionar ao carrinho <span>+</span></button>
             </article>
           ))}
         </div>
@@ -230,7 +266,7 @@ function App() {
           {drinks.map((drink) => (
             <article className="drink-card" key={drink.name}>
               <DrinkArt kind={drink.kind} />
-              <div className="drink-info"><span className="drink-tag">{drink.tag}</span><div className="drink-title-row"><h3>{drink.name}</h3><span>{drink.price}</span></div><p>{drink.description}</p></div>
+              <div className="drink-info"><span className="drink-tag">{drink.tag}</span><div className="drink-title-row"><h3>{drink.name}</h3><span>{drink.price}</span></div><p>{drink.description}</p><button className="add-to-cart" type="button" onClick={() => addToCart(products.find((product) => product.id === `drink-${drink.name}`)!)}>Adicionar ao carrinho <span>+</span></button></div>
             </article>
           ))}
         </div>
@@ -276,6 +312,19 @@ function App() {
         <a href="#inicio">VOLTAR AO TOPO ↑</a>
         <small>© 2026 DON-BURGUER · TODOS OS DIREITOS RESERVADOS</small>
       </footer>
+      {cartOpen && <div className="cart-overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) setCartOpen(false) }}>
+        <aside className="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+          <div className="cart-header"><div><span className="eyebrow">SEU PEDIDO</span><h2 id="cart-title">Carrinho <em>de respeito.</em></h2></div><button className="cart-close" type="button" onClick={() => setCartOpen(false)} aria-label="Fechar carrinho">×</button></div>
+          {cart.length === 0 ? <div className="cart-empty"><span>Seu carrinho está vazio.</span><p>Escolha seus favoritos no cardápio e eles aparecem por aqui.</p><button className="button button-dark" type="button" onClick={() => { setCartOpen(false); document.querySelector('#cardapio')?.scrollIntoView({ behavior: 'smooth' }) }}>Ver cardápio <span>↗</span></button></div> : <>
+            <div className="cart-items">{cart.map((item) => <article className="cart-item" key={item.id}>
+              {item.image ? <img src={item.image} alt="" /> : <div className="cart-drink-icon" aria-hidden="true">✳</div>}
+              <div className="cart-item-info"><h3>{item.name}</h3><span>{money(item.price)}</span><div className="quantity-control"><button type="button" onClick={() => changeQuantity(item.id, -1)} aria-label={`Remover uma unidade de ${item.name}`}>−</button><span>{item.quantity}</span><button type="button" onClick={() => changeQuantity(item.id, 1)} aria-label={`Adicionar uma unidade de ${item.name}`}>+</button></div></div>
+              <strong>{money(item.price * item.quantity)}</strong>
+            </article>)}</div>
+            <div className="cart-summary"><div><span>Subtotal</span><strong>{money(cartTotal)}</strong></div><p>Taxa de entrega calculada na finalização do pedido.</p><button type="button" className="checkout-button" onClick={() => window.alert('Seu pedido está pronto! Entre em contato com a Don-Burguer para combinar a entrega.')}>Continuar pedido <span>↗</span></button><button type="button" className="clear-cart" onClick={() => setCart([])}>Limpar carrinho</button></div>
+          </>}
+        </aside>
+      </div>}
     </main>
   )
 }
