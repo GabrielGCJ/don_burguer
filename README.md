@@ -9,47 +9,35 @@ Site de uma hamburgueria artesanal criado com React e TypeScript. A página apre
 ## Funcionalidades
 
 - Página inicial com apresentação da casa e navegação para as seções do site.
+
+<img width="1898" height="913" alt="image" src="https://github.com/user-attachments/assets/1de795fc-ed4c-41c2-ace4-98005af1b1fa" />
+
 - Cardápio com sete hambúrgueres e três acompanhamentos, com descrição, preço e imagem.
+
+<img width="1897" height="913" alt="image" src="https://github.com/user-attachments/assets/f3b510cf-2ab3-4d6c-bb8f-57f78143f8d1" />
+
+<img width="1890" height="845" alt="image" src="https://github.com/user-attachments/assets/ccd9516b-1a02-4d87-aafe-77f3583deda1" />
+
+
 - Seção de bebidas com seis opções e ilustrações próprias.
+
+<img width="1872" height="911" alt="image" src="https://github.com/user-attachments/assets/1c498cc4-1517-44c7-a1ce-c2f2ec5a1479" />
+
 - Adição de itens ao carrinho e agrupamento de unidades do mesmo produto.
+
+<img width="1886" height="907" alt="image" src="https://github.com/user-attachments/assets/88168ebf-b628-401f-ba3f-eed91e0f30db" />
+
+
+<img width="519" height="784" alt="image" src="https://github.com/user-attachments/assets/298e9c0c-7803-4f23-b344-c6b62c5604d8" />
+
+- Conteúdo da marca, história da casa e chamada para pedir pelo iFood.
+
+<img width="1274" height="526" alt="image" src="https://github.com/user-attachments/assets/92905344-82f0-4bcc-9f99-2feaf37a2dbd" />
+
 - Ajuste de quantidades, remoção de itens ao reduzir a quantidade a zero e opção para limpar o carrinho.
 - Exibição da quantidade total de itens e do subtotal em reais.
 - Persistência do carrinho no `localStorage` do navegador, usando a chave `don-burguer-cart`.
 - Layout responsivo para telas menores e maiores.
-- Conteúdo da marca, história da casa e chamada para pedir pelo iFood.
-
-## Cardápio
-
-### Hambúrgueres
-
-| Produto | Descrição | Preço |
-| --- | --- | ---: |
-| O Bigodudo | Blend da casa 180 g, cheddar inglês, cebola caramelizada e molho Don. | R$ 36 |
-| Cheese & Charme | Smash duplo, queijo prato derretido, picles e maionese de alho. | R$ 32 |
-| Madame Bacon | Burger 180 g, cheddar cremoso, bacon crocante e barbecue de café. | R$ 39 |
-| Dom do Fogo | Burger 180 g, queijo pepper jack, jalapeño e maionese de páprica defumada. | R$ 40 |
-| Barão Trufado | Burger 180 g, queijo suíço, cogumelos na manteiga e maionese trufada. | R$ 43 |
-| Seu Veggie | Burger artesanal de grão-de-bico, queijo coalho, rúcula e molho de ervas. | R$ 35 |
-| Don Duplo | Dois smash burgers, cheddar duplo, cebola na chapa e molho especial Don. | R$ 42 |
-
-### Acompanhamentos
-
-| Produto | Descrição | Preço |
-| --- | --- | ---: |
-| Batata Canoa | Cortes rústicos com casca, páprica defumada e aioli de ervas. | R$ 18 |
-| Batata Chips | Lâminas finas e crocantes, temperadas com sal de parrilla. | R$ 16 |
-| Batata Frita Tradicional | Palitos dourados, crocantes por fora e macios por dentro, com sal de parrilla. | R$ 16 |
-
-### Bebidas
-
-| Produto | Descrição | Preço |
-| --- | --- | ---: |
-| Água mineral | Sem gás, 500 ml. | R$ 5 |
-| Água com gás | 500 ml. | R$ 6 |
-| Coca-Cola KS | Garrafinha de 290 ml. | R$ 7 |
-| Limonada suíça | Limão batido, cremosa e bem gelada. | R$ 14 |
-| Abacaxi com hortelã | Abacaxi fresco e hortelã da casa. | R$ 15 |
-| Hibisco com maracujá | Infusão floral com maracujá. | R$ 16 |
 
 ## Tecnologias
 
