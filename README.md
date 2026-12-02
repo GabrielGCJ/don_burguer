@@ -121,3 +121,7 @@ vite.config.ts     Configuração do Vite
 ## Identidade visual e conteúdo
 
 A interface usa tons quentes, fotografias dos produtos e ilustrações próprias para as bebidas. As fontes DM Sans e Playfair Display são carregadas do Google Fonts. A página inclui uma história da marca ambientada em 2018, apresentada como parte do conteúdo visual do projeto.
+     
+
+
+     
