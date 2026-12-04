@@ -272,16 +272,6 @@ function App() {
         </div>
       </section>
 
-      <section className="delivery-strip" aria-labelledby="delivery-title">
-        <div className="delivery-mark"><span>DON</span><Moustache /></div>
-        <div className="delivery-copy">
-          <div className="eyebrow"><span className="eyebrow-line" /> O DON TAMBÉM VAI ATÉ VOCÊ</div>
-          <h2 id="delivery-title">Estamos no <em>iFood.</em></h2>
-          <p>Peça seus burgers e porções favoritas sem sair de casa. A chapa acesa, direto na sua porta.</p>
-        </div>
-        <a className="ifood-button" href="https://www.ifood.com.br/" target="_blank" rel="noreferrer">PEÇA PELO IFOOD <span>↗</span></a>
-      </section>
-
       <section className="story-section" id="historia">
         <div className="story-art" aria-label="Uma homenagem ao bigode que deu origem à casa">
           <div className="story-year">DESDE<br /><strong>2018</strong></div>
@@ -307,6 +297,15 @@ function App() {
       </section>
 
       <footer className="footer" id="contato">
+        <section className="delivery-strip" aria-labelledby="delivery-title">
+          <div className="delivery-mark"><span>DON</span><Moustache /></div>
+          <div className="delivery-copy">
+            <div className="eyebrow"><span className="eyebrow-line" /> O DON TAMBÉM VAI ATÉ VOCÊ</div>
+            <h2 id="delivery-title">Estamos no <em>iFood.</em></h2>
+            <p>Peça seus burgers e porções favoritas sem sair de casa. A chapa acesa, direto na sua porta.</p>
+          </div>
+          <a className="ifood-button" href="https://www.ifood.com.br/" target="_blank" rel="noreferrer">PEÇA PELO IFOOD <span>↗</span></a>
+        </section>
         <Logo />
         <p>Feito na brasa. Servido com respeito.</p>
         <a href="#inicio">VOLTAR AO TOPO ↑</a>
